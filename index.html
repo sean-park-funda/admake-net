@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://www.admake.net/img/hero-why.jpg">
 <link rel="canonical" href="https://www.admake.net/">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=1218">
 </head>
 <body>
 
@@ -166,5 +166,28 @@
     <p class="biz"><i class="nw">전북특별자치도 전주시 완산구 효자동 효동3길 33</i> <span>|</span> <i class="nw">대표 : 신하영</i> <span>|</span> <i class="nw">사업자등록번호 : 256-30-02097</i> <span>|</span> <i class="nw">© 2026 ADMAKE. All rights reserved.</i></p>
   </div>
 </footer>
+<!-- 팝업 시작 -->
+<dialog class="popup" id="popup" aria-label="애드메이크 TV 광고 안내" tabindex="-1" autofocus>
+  <button type="button" class="popup-x" id="popup-close" aria-label="닫기"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M11 11l12 12M23 11L11 23"/></svg></button>
+  <div class="popup-body"><img src="img/popup-1218.webp" width="1080" height="1698" alt="TV 광고가 이 가격이라고? 이제 우리 가게도 TV에 나올 차례! tvN, JTBC, ENA, OCN, YTN, MBN, 채널A, TV조선, 스포츠·골프 채널 등 총 117개 채널, 일일 광고비 5만 원부터. TV 광고를 시작으로 온라인 바이럴까지! TV 광고 브랜드 인지도 및 신뢰도 확보, 블로그 광고 상세 정보와 고객 후기 확산, SNS 광고 영상 공유 및 바이럴, 당근 광고 지역 고객 유입, 전화·예약 연결 실제 구매 전환 유도. 다만 방송 영상의 재사용 범위, 초상권 및 성인광고 소액대부대출 광고는 제외. TV 광고는 보여주는 광고에서 끝나면 아깝다. 보고, 검색하고, 문의하고, 구매하게 만드는 광고. ADMAKE, TV 광고, 생각보다 가까이에 있습니다."></div>
+  <a class="popup-call" href="tel:01078565015"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg>문의하기 <span class="popup-num">010-7856-5015</span></a>
+  <button type="button" class="popup-today" id="popup-today">오늘 하루 보지 않기</button>
+</dialog>
+<script>
+  (function () {
+    var box = document.getElementById("popup"), key = "popup-1218";
+    var d = new Date(), today = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    try { if (localStorage.getItem(key) === today) return; } catch (e) {}
+    if (!box.showModal) { box.style.display = "none"; return; }
+    document.getElementById("popup-today").onclick = function () {
+      try { localStorage.setItem(key, today); } catch (e) {}
+      box.close();
+    };
+    document.getElementById("popup-close").onclick = function () { box.close(); };
+    box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
+    box.showModal(); box.focus();
+  })();
+</script>
+<!-- 팝업 끝 -->
 </body>
 </html>

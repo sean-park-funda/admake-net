@@ -287,3 +287,24 @@ ul{list-style:none;margin:0;padding:0}
   .cta-band--btn{padding:0}
 }
 @media (max-width:400px){.hero-img{margin:0 -10px}}
+
+/* 팝업 (2026-12-18) — 내릴 때: index.html 의 「팝업 시작~끝」 사이를 지운다 */
+@font-face{font-family:"PretendardPop";font-weight:400;font-display:swap;src:url(../fonts/pretendard-pop-400.woff2) format("woff2")}
+.popup{width:min(440px,calc(100vw - 32px),max(320px,calc((100vh - 124px) * .636)));width:min(440px,calc(100vw - 32px),max(320px,calc((100dvh - 124px) * .636)));max-width:none;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);margin:auto;padding:0;border:0;border-radius:16px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 24px 64px rgba(30,31,51,.32)}
+.popup[open]{display:flex;flex-direction:column}
+.popup::backdrop{background:rgba(30,31,51,.6)}
+.popup:focus{outline:none}
+.popup-body{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.popup-body img{display:block;width:100%;height:auto}
+.popup-x{position:absolute;z-index:2;top:4px;right:4px;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;cursor:pointer}
+.popup-x svg{width:34px;height:34px;border-radius:50%;background:rgba(30,31,51,.82);stroke:#fff;stroke-width:2.4;stroke-linecap:round;fill:none}
+.popup-call{position:relative;margin-top:-1px;flex:none;display:flex;align-items:center;justify-content:center;gap:9px;min-height:58px;padding:0 12px;background:#D2076F;color:#fff;font:700 22px/1 "Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-decoration:none;white-space:nowrap}
+.popup-call:hover{background:#B2045D}
+.popup-call svg{width:24px;height:24px;fill:#fff;flex:none}
+.popup-num{display:none;font-size:20px}
+@media (min-width:861px){.popup-num{display:inline}}
+@media (max-height:420px){.popup-call{margin-top:0;border-top:2px solid #fff}}
+@media (max-width:350px){.popup-x{top:0;right:0}.popup-x svg{width:28px;height:28px}}
+.popup-today{flex:none;min-height:44px;margin:0;padding:0 12px;border:0;background:#fff;color:var(--text);font:400 15px/1 "PretendardPop",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;cursor:pointer}
+.popup-today:hover{background:#FBF3F7}
+.popup-x:focus-visible,.popup-call:focus-visible,.popup-today:focus-visible{outline:3px solid #2B2F7E;outline-offset:-4px}
